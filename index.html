@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Meeting Invitation</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+
+    .poster {
+        background: white;
+        padding: 30px;
+        width: 350px;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        color: #333;
+    }
+
+    p {
+        color: #555;
+    }
+
+    button {
+        padding: 10px 25px;
+        margin: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .yes {
+        background: #28a745;
+        color: white;
+    }
+
+    .no {
+        background: #dc3545;
+        color: white;
+    }
+
+    /* Popup */
+    .popup {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .popup-content {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        animation: zoom 0.4s ease;
+    }
+
+    @keyframes zoom {
+        from {transform: scale(0);}
+        to {transform: scale(1);}
+    }
+
+    .gift {
+        font-size: 60px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="poster">
+    <h2>📢 Meeting Invitation</h2>
+    <p>Aapko hamari important meeting mein<br>shamil hone ke liye invite kiya jata hai.</p>
+
+    <button class="yes" onclick="showGift()">Yes</button>
+    <button class="no" onclick="alert('Aapka response record kar liya gaya hai')">No</button>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="giftPopup">
+    <div class="popup-content">
+        <div class="gift">🎁</div>
+        <h3>Congratulations!</h3>
+        <p>Aapke liye ek special gift hai 🎉</p>
+        <button class="yes" onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+    function showGift() {
+        document.getElementById("giftPopup").style.display = "flex";
+    }
+
+    function closePopup() {
+        document.getElementById("giftPopup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
